@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#451421">
+<title>Тілеулес | Онлайн меню</title>
+<style>
+:root{--wine:#4a1726;--wine2:#6d2639;--gold:#c9a66b;--cream:#fbf5e9;--ink:#281b1d;--muted:#806f68}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(130deg,#32101c,#67263a);color:#fff;text-align:center;padding:30px 16px 24px;border-bottom:3px solid var(--gold)}
+.brand{font-family:Georgia,serif;letter-spacing:5px;font-size:30px;color:#f1d9a8;margin:0}.sub{font-size:11px;letter-spacing:4px;margin:7px 0 0;color:#f5e8d2}
+.tagline{font-family:Georgia,serif;font-style:italic;color:#ead8c0;font-size:14px;margin:15px 0 0}
+.controls{position:sticky;top:0;z-index:5;background:#fbf5e9ee;backdrop-filter:blur(10px);padding:12px 12px 10px;border-bottom:1px solid #e8dcc8}
+.lang{display:flex;justify-content:center;gap:8px;margin-bottom:10px}.lang button,.tabs button{border:1px solid #d7c4a5;background:#fffaf1;color:var(--wine);border-radius:22px;padding:9px 15px;font-weight:700;cursor:pointer}
+.lang button.active,.tabs button.active{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}.tabs button{white-space:nowrap;font-size:12px}
+main{max-width:1050px;margin:auto;padding:22px 15px 70px}.section-title{font-family:Georgia,serif;color:var(--wine);font-size:23px;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{display:grid;grid-template-columns:42% 1fr;gap:12px;background:#fffdf8;border:1px solid #eee3d1;border-radius:14px;overflow:hidden;min-height:132px;box-shadow:0 3px 12px #3d1a1a0b}
+.card img{width:100%;height:100%;min-height:132px;max-height:190px;object-fit:cover;background:#eee6d8}
+.info{padding:13px 10px 12px 0;display:flex;flex-direction:column;justify-content:center}
+.name{font-size:15px;line-height:1.35;font-weight:700}.price{color:var(--wine);font-size:17px;font-weight:800;margin-top:10px}
+.note{color:var(--muted);font-size:12px;margin-top:5px}
+footer{text-align:center;padding:25px;color:#bda77f;background:#35111d;font-size:12px;letter-spacing:1px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.card{grid-template-columns:42% 1fr;min-height:126px}.card img{min-height:126px}.name{font-size:15px}.brand{font-size:27px}}
+@media(min-width:900px){main{padding-left:24px;padding-right:24px}.card{min-height:170px}.card img{min-height:170px}.name{font-size:17px}}
+</style></head><body>
+<header><p class="brand">TILEULES</p><p class="sub">М Е Й Р А М Х А Н А С Ы</p><p class="tagline" id="tagline">Дәм мен дәстүр тоғысқан мекен</p></header>
+<div class="controls"><div class="lang"><button class="active" id="kk">ҚАЗАҚША</button><button id="ru">РУССКИЙ</button></div><nav class="tabs" id="tabs"></nav></div>
+<main><h1 class="section-title" id="sectionTitle"></h1><div class="grid" id="menu"></div></main>
+<footer>ТІЛЕУЛЕС • TILEULES</footer>
+<script>
+const items = [["salads", "Қарыннан жасалған хе", "Хе из требухи", "1 990", "salad_he.webp"], ["salads", "Балғындық салаты", "Свежий салат", "1 690", "salad_fresh.webp"], ["salads", "Ачучук", "Ачучук", "1 590", "salad_achuchuk.webp"], ["salads", "Қытырлақ баклажан", "Хрустящий баклажан", "2 290", "salad_baklazhan.webp"], ["salads", "Ұя салаты", "Салат «Гнездо»", "2 290", "salad_gnezdo.webp"], ["salads", "Оливье салаты", "Салат «Оливье»", "2 090", "salad_olivye.webp"], ["salads", "Қиярдан жасалған хе", "Хе из огурцов", "2 090", null], ["salads", "Ханым салаты", "Дамский каприз", "2 490", "salad_khanym.webp"], ["salads", "Жеміс-жидек салаты", "Фруктовый салат", "2 490", "salad_fruit.webp"], ["salads", "Руккола мен ірімшік қосылған қызылша", "Запечённая свёкла с рукколой и брынзой", "2 490", "salad_beet.webp"], ["salads", "Нәзік салаты", "Салат «Нежность»", "2 390", null], ["salads", "Грек салаты", "Греческий салат", "2 590", "salad_greek.webp"], ["salads", "Малибу", "Малибу", "2 590", "salad_malibu.webp"], ["salads", "Парижден махаббатпен", "Из Парижа с любовью", "2 490", "salad_paris.webp"], ["salads", "Әмір салаты", "Салат «Әмір»", "3 490", "salad_emir.webp"], ["salads", "Фермер салаты", "Салат «Фермерский»", "2 890", "salad_farmer.webp"], ["salads", "NAUAT фирмалық ыстық салаты", "Горячий салат «NAUAT»", "2 890", "salad_nauat.webp"], ["salads", "Жылы леп", "Тёплый бриз", "2 790", "salad_warm.webp"], ["salads", "Цезарь тауық етімен", "Цезарь из курицы", "2 790", "salad_caesar.webp"], ["salads", "Жылы салат сиыр етімен", "Тёплый салат с говядиной", "2 690", "salad_beef.webp"], ["salads", "Альпина салаты", "Салат «Альпина»", "4 190", "salad_alpina.webp"], ["salads", "Гудельнхан", "Гудельнхан", "4 090", "salad_gud.webp"], ["salads", "Самгепсаль", "Самгепсаль", "4 090", "salad_sam.webp"], ["kazakh", "Пеште піскен қой басы", "Голова барашка, запечённая в печи", "7 000", "kaz_head.webp"], ["kazakh", "Қойдың асылған басы", "Отварная голова барашка", "6 000", "kaz_boil.webp"], ["kazakh", "Қуырылған сазан", "Жареный сазан", "5 000", "kaz_fish.webp"], ["kazakh", "Тандырлы жілік май", "Костный мозг из тандыра", "4 890", null], ["kazakh", "Қуырдақ", "Куырдак", "3 190", "kaz_kuirdak.webp"], ["kazakh", "Тай қуырдақ", "Тай куырдак", "3 190", "kaz_tai.webp"], ["kazakh", "Қарма", "Карма", "2 990", "kaz_karma.webp"], ["kazakh", "Ақұдай", "Акұдай", "2 890", null], ["pizza", "NAUAT фирмалық пиццасы", "Фирменная пицца NAUAT", "3 290", "pizza_nauat.webp"], ["pizza", "Цезарь пиццасы", "Пицца Цезарь", "2 990", "pizza_caesar.webp"], ["pizza", "Төрт ірімшік", "Четыре сыра", "2 990", "pizza_cheese.webp"], ["pizza", "Төрт мезгіл", "Четыре сезона", "2 990", null]];
+const labels={kk:{salads:"САЛАТТАР",kazakh:"ҚАЗАҚ АСХАНАСЫ",pizza:"ПИЦЦА",doner:"ДОНЕР",fast:"ФАСТ-ФУД",dessert:"ДЕСЕРТТЕР",tag:"Дәм мен дәстүр тоғысқан мекен"},ru:{salads:"САЛАТЫ",kazakh:"КАЗАХСКАЯ КУХНЯ",pizza:"ПИЦЦА",doner:"ДОНЕР",fast:"ФАСТ-ФУД",dessert:"ДЕСЕРТЫ",tag:"Вкус, в котором встречаются традиции"}};
+let lang="kk",category="salads";
+const categories=["salads","kazakh","pizza"];
+const tabs=document.getElementById("tabs"),menu=document.getElementById("menu");
+function render(){
+ document.getElementById("tagline").textContent=labels[lang].tag;
+ document.getElementById("sectionTitle").textContent=labels[lang][category];
+ tabs.innerHTML=categories.map(c=>`<button class="${c===category?'active':''}" data-cat="${c}">${labels[lang][c]}</button>`).join("");
+ tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()});
+ const filtered=items.filter(x=>x[0]===category);
+ menu.innerHTML=filtered.map(x=>`<article class="card">
+ ${x[4]?`<img src="images/${x[4]}" alt="${x[lang==='kk'?1:2]}" loading="lazy">`:`<div style="background:#eee6d8;min-height:130px;display:grid;place-items:center;color:#9c8b76;font-size:12px">Фото қосылады</div>`}
+ <div class="info"><div class="name">${x[lang==='kk'?1:2]}</div><div class="price">${x[3]} ₸</div></div></article>`).join("");
+ document.getElementById("kk").classList.toggle("active",lang==="kk");
+ document.getElementById("ru").classList.toggle("active",lang==="ru");
+}
+document.getElementById("kk").onclick=()=>{lang="kk";render()};
+document.getElementById("ru").onclick=()=>{lang="ru";render()};
+render();
+</script></body></html>
