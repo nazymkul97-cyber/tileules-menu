@@ -42,7 +42,7 @@ function render(){
  tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()});
  const filtered=items.filter(x=>x[0]===category);
  menu.innerHTML=filtered.map(x=>`<article class="card">
- ${x[4]?`<img src="images/${x[4]}" alt="${x[lang==='kk'?1:2]}" loading="lazy">`:`<div style="background:#eee6d8;min-height:130px;display:grid;place-items:center;color:#9c8b76;font-size:12px">Фото қосылады</div>`}
+ ${x[4]?`<img src="/${x[4]}" alt="${x[lang==='kk'?1:2]}" loading="lazy">`:`<div style="background:#eee6d8;min-height:130px;display:grid;place-items:center;color:#9c8b76;font-size:12px">Фото қосылады</div>`}
  <div class="info"><div class="name">${x[lang==='kk'?1:2]}</div><div class="price">${x[3]} ₸</div></div></article>`).join("");
  document.getElementById("kk").classList.toggle("active",lang==="kk");
  document.getElementById("ru").classList.toggle("active",lang==="ru");
